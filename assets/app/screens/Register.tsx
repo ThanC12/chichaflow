@@ -83,7 +83,7 @@ const Registro = ({ navigation }: any) => {
           ¡Únete a la fiesta de la música chicha!
         </Text>
 
-        {/* Nombre de usuario */}
+        
         <View style={styles.fieldGroup}>
           <Text style={styles.label}>Nombre de usuario</Text>
           <View style={styles.inputWrapper}>
@@ -97,7 +97,7 @@ const Registro = ({ navigation }: any) => {
           </View>
         </View>
 
-        {/* Correo electrónico */}
+        
         <View style={styles.fieldGroup}>
           <Text style={styles.label}>Correo electrónico</Text>
           <View style={styles.inputWrapper}>
@@ -113,7 +113,7 @@ const Registro = ({ navigation }: any) => {
           </View>
         </View>
 
-        {/* Contraseña */}
+       
         <View style={styles.fieldGroup}>
           <Text style={styles.label}>Contraseña</Text>
           <View style={styles.inputWrapper}>
