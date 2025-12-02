@@ -6,9 +6,12 @@ import {
   TouchableOpacity,
   StyleSheet,
   Alert,
+  Image,
 } from "react-native";
 import { LinearGradient } from "expo-linear-gradient";
 import { useAuth } from "../context/AuthContext";
+
+const unlockImg = require("../../desbloqueado.png"); 
 
 const ForgotPassword = ({ navigation }: any) => {
   const [email, setEmail] = useState("");
@@ -38,21 +41,22 @@ const ForgotPassword = ({ navigation }: any) => {
   };
 
   return (
-    <LinearGradient
-      colors={["#1b1233", "#050811"]}
-      style={styles.container}
-    >
+    <LinearGradient colors={["#1b1233", "#050811"]} style={styles.container}>
       <View style={styles.card}>
         <View style={styles.logoCircle}>
-          <Text style={styles.logoIcon}>🔒</Text>
+          <Image
+            source={unlockImg}
+            style={styles.logoImage}
+            resizeMode="contain"
+          />
         </View>
 
         <Text style={styles.title}>Recuperar contraseña</Text>
         <Text style={styles.helperText}>
-          Ingresa tu correo y te enviaremos un enlace para restablecer tu contraseña.
+          Ingresa tu correo y te enviaremos un enlace para restablecer tu
+          contraseña.
         </Text>
 
-        {/* Campo de correo */}
         <View style={styles.fieldGroup}>
           <Text style={styles.label}>Correo electrónico</Text>
           <View style={styles.inputWrapper}>
@@ -78,9 +82,7 @@ const ForgotPassword = ({ navigation }: any) => {
           onPress={() => navigation.goBack()}
           style={styles.bottomLinkContainer}
         >
-          <Text style={styles.bottomLinkText}>
-            Volver al inicio de sesión
-          </Text>
+          <Text style={styles.bottomLinkText}>Volver al inicio de sesión</Text>
         </TouchableOpacity>
       </View>
     </LinearGradient>
@@ -115,6 +117,10 @@ const styles = StyleSheet.create({
     alignItems: "center",
     alignSelf: "center",
     marginBottom: 18,
+  },
+  logoImage: {
+    width: 46,
+    height: 46,
   },
   logoIcon: {
     fontSize: 34,

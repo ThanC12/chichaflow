@@ -6,9 +6,14 @@ import {
   TouchableOpacity,
   StyleSheet,
   Alert,
+  Image,
 } from "react-native";
 import { LinearGradient } from "expo-linear-gradient";
 import { useAuth } from "../context/AuthContext";
+
+const musicImg = require("../../musica.png"); 
+const googleImg = require("../../cromo.png");      //
+const facebookImg = require("../../facebook.png");
 
 const Login = ({ navigation }: any) => {
   const [email, setEmail] = useState("");
@@ -37,18 +42,20 @@ const Login = ({ navigation }: any) => {
   return (
     <LinearGradient colors={["#1b1233", "#050811"]} style={styles.container}>
       <View style={styles.card}>
-        {/* Logo circular rosa */}
         <View style={styles.logoCircle}>
-          <Text style={styles.logoIcon}>♪</Text>
+          <Image
+            source={musicImg}
+            style={styles.logoImage}
+            resizeMode="contain"
+          />
         </View>
 
         <Text style={styles.appName}>ChichaFlow</Text>
-        <Text style={styles.subtitle}>Bienvenido de nuevo</Text>
+        <Text style={styles.subtitle}>Bienvenido</Text>
         <Text style={styles.helperText}>
           Inicia sesión para continuar la fiesta
         </Text>
 
-        {/* Correo */}
         <View style={styles.fieldGroup}>
           <Text style={styles.label}>Correo Electrónico</Text>
           <View style={styles.inputWrapper}>
@@ -64,7 +71,6 @@ const Login = ({ navigation }: any) => {
           </View>
         </View>
 
-        {/* Contraseña */}
         <View style={styles.fieldGroup}>
           <Text style={styles.label}>Contraseña</Text>
           <View style={styles.inputWrapper}>
@@ -79,7 +85,6 @@ const Login = ({ navigation }: any) => {
           </View>
         </View>
 
-        {/* ← AQUÍ ES DONDE SE NAVEGA A ForgotPassword */}
         <TouchableOpacity
           onPress={() => navigation.navigate("ForgotPassword")}
         >
@@ -94,14 +99,24 @@ const Login = ({ navigation }: any) => {
 
         <Text style={styles.orText}>O inicia sesión con</Text>
 
-        <View style={styles.socialRow}>
-          <TouchableOpacity style={styles.socialButton}>
-            <Text style={styles.socialText}>G</Text>
-          </TouchableOpacity>
-          <TouchableOpacity style={styles.socialButton}>
-            <Text style={styles.socialText}></Text>
-          </TouchableOpacity>
-        </View>
+    <View style={styles.socialRow}>
+  <TouchableOpacity style={styles.socialButton}>
+    <Image
+      source={googleImg}
+      style={styles.socialImage}
+      resizeMode="contain"
+    />
+  </TouchableOpacity>
+
+  <TouchableOpacity style={styles.socialButton}>
+    <Image
+      source={facebookImg}
+      style={styles.socialImage}
+      resizeMode="contain"
+    />
+  </TouchableOpacity>
+</View>
+
 
         <TouchableOpacity
           style={styles.bottomLinkContainer}
@@ -145,6 +160,10 @@ const styles = StyleSheet.create({
     alignItems: "center",
     alignSelf: "center",
     marginBottom: 18,
+  },
+  logoImage: {
+    width: 46,
+    height: 46,
   },
   logoIcon: {
     fontSize: 36,
@@ -236,6 +255,10 @@ const styles = StyleSheet.create({
     alignItems: "center",
     borderWidth: 1,
     borderColor: "rgba(255,255,255,0.1)",
+  },
+    socialImage: {           
+    width: 24,
+    height: 24,
   },
   socialText: {
     color: "#ffffff",
